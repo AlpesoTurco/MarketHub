@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 70px; /* Ajusta el valor según la altura real del nav */
+        }
+    </style>
+</head>
+<% if(session) { %>
+<body>
+
+  <%- include ('complementos/navbar') %>
+  
+
+    <!-- contenido -->
+    <main>
+        <% if (results.length === 0) { %>
+            <div class="h-screen bg-gradient-to-br from-gray-200 to-gray-400 flex items-center justify-center">
+                <div class="max-w-md w-full bg-white shadow-xl rounded-xl p-6 text-center">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">📋 Contactos</h1>
+                    <p class="text-gray-600 text-lg">No tienes contactos disponibles en este momento.</p>
+                    <p class="text-gray-500 text-sm mt-2">Agrega nuevos contactos para empezar a chatear.</p>
+                </div>
+            </div>
+            <% } else { %>
+            <!-- Tu plantilla existente -->
+            <div class="h-screen bg-gradient-to-br from-green-300 to-blue-500 flex items-center justify-center">
+                <div class="max-w-md w-full bg-white shadow-xl rounded-xl p-6">
+                    <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">📋 Contactos</h1>
+                    <ul class="divide-y divide-gray-300">
+                        <% results.forEach((contactos) => { %>
+                        <li>
+                            <a 
+                                href="/chat/<%= contactos.idusuario %>"
+                                class="flex items-center gap-4 p-4 rounded-lg hover:bg-green-100 transition duration-300"
+                            >
+                                <div class="flex-shrink-0">
+                                    <div 
+                                        class="w-12 h-12 flex items-center justify-center rounded-full border-2 border-green-500 bg-blue-500 text-white font-bold"
+                                    >
+                                        <%= contactos.nombre.charAt(0).toUpperCase() %>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-lg font-semibold text-gray-800"><%= contactos.nombre %> <%= contactos.apellido %></p>
+                                    <p class="text-sm text-gray-500 truncate"><%= contactos.ultimo_mensaje %></p>
+                                </div>
+                                <div class="ml-auto text-xs text-gray-400">
+                                    <%= new Date(contactos.fecha).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) %> 
+                                    <br> 
+                                    <%= new Date(contactos.fecha).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: true}) %>
+                                </div>
+                            </a>
+                        </li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+            <% } %>
+            
+          
+          
+    </main> 
+      
+      
+
+
+    
+        <%- include ('complementos/foother') %>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>

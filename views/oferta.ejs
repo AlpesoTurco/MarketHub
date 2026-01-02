@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<% if(session) { %>
+<body class="bg-white">
+
+  <%- include ('complementos/navbar') %>
+  
+
+    <!-- contenido -->
+    <main>
+        <div class="bg-white p-6 rounded-lg shadow-lg w-full flex">
+            <!-- Panel Izquierdo (Formulario de Tarjeta) -->
+            <div class="w-2/3 p-8">
+              <h2 class="text-2xl font-semibold mb-6">Ingresa una nueva tarjeta</h2>
+        
+              <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                <div class="flex items-center space-x-2 mb-4">
+                  <i class="fas fa-credit-card text-blue-500 text-2xl"></i>
+                  <span class="text-lg font-semibold">Nueva tarjeta de crédito</span>
+                </div>
+        
+                  <!-- Número de tarjeta -->
+                  <div class="mb-4">
+                    <label class="block text-gray-700 font-semibold mb-2">Número de tarjeta</label>
+                    <input type="text" id="creditCardInput" maxlength="19" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="0000 0000 0000 0000">
+                </div>
+        
+                  <!-- Nombre y apellido -->
+                  <div class="mb-4">
+                    <label class="block text-gray-700 font-semibold mb-2">Nombre y apellido</label>
+                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Ingrese el nombre">
+                  </div>
+        
+                  <!-- Fecha de vencimiento y CVV -->
+                  <div class="flex space-x-4 mb-6">
+                    <div class="w-1/2">
+                        <label class="block text-gray-700 font-semibold mb-2">Fecha de vencimiento</label>
+                        <input type="text" id="expiryDateInput" maxlength="7" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="MM / AA">
+                    </div>
+                    <div class="w-1/2">
+                        <label class="block text-gray-700 font-semibold mb-2">Código de seguridad</label>
+                        <input type="password" id="cvvInput" maxlength="3" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="CVV">
+                    </div>
+                  </div>
+              </div>
+            </div>
+        
+            <!-- Panel Derecho (Resumen de Compra) -->
+            
+            <div class="w-1/3 bg-gray-50 p-8">
+              <h3 class="text-lg font-semibold mb-4">Resumen de compra</h3>
+              <div class="space-y-2 mb-6">
+                <div class="flex justify-between">
+                  <span>Productos (2)</span>
+                  <span class="font-semibold">$238.80</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Envío</span>
+                  <span class="font-semibold">$105.00</span>
+                </div>
+              </div>
+              <hr class="my-4">
+              <div class="flex justify-between text-xl font-bold">
+                <span>Pagas</span>
+                <span>$343.80</span>
+              </div>
+              <button class="w-full bg-blue-500 text-white py-2 rounded-lg mt-4 hover:bg-blue-600">Continuar compra</button>
+            </div>
+          </div>
+          
+        
+          <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+          
+
+        <a href="#" class="fixed bottom-5 right-5 w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition duration-300 hover:bg-green-600">
+            +
+        </a>
+    </main> 
+      
+      
+
+
+    
+        <%- include ('complementos/foother') %>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>
+
+  
+  <script>
+    const creditCardInput = document.getElementById('creditCardInput');
+    
+    creditCardInput.addEventListener('input', function (e) {
+      let value = e.target.value.replace(/\D/g, ''); // Remueve todo lo que no sea número
+      let formattedValue = '';
+  
+      for (let i = 0; i < value.length; i += 4) {
+        formattedValue += value.slice(i, i + 4) + ' ';
+      }
+  
+      e.target.value = formattedValue.trim(); // Elimina el espacio final
+    });
+
+    //Fecha de vencimiento y CVV
+    const expiryDateInput = document.getElementById('expiryDateInput');
+
+    expiryDateInput.addEventListener('input', function (e) {
+        let value = e.target.value.replace(/\D/g, ''); // Remueve cualquier carácter que no sea número
+
+        // Agrega una barra después del mes si ya tiene al menos 2 dígitos
+        if (value.length >= 3) {
+        value = value.slice(0, 2) + ' / ' + value.slice(2);
+        }
+
+        e.target.value = value;
+    });
+    //Codigo de seguridad
+    const cvvInput = document.getElementById('cvvInput');
+
+    cvvInput.addEventListener('input', function (e) {
+        e.target.value = e.target.value.replace(/\D/g, ''); // Permite solo números
+    });
+  </script>
+  

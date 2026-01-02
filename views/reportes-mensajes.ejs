@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Mensajes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <h1 class="text-xl font-bold text-gray-800">MarketHub</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-8">
+        <!-- Encabezado del Reporte -->
+        <header class="border-b pb-4 mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Reporte de Mensajes</h1>
+            <p class="text-gray-600">Generado el: <span id="fecha-actual" class="font-medium"></span></p>
+        </header>
+
+        <!-- Resumen de Mensajes -->
+        <section class="grid grid-cols-3 gap-6 mb-6">
+            <div class="p-4 bg-blue-100 rounded-lg">
+                <p class="text-sm text-blue-700">Mensajes Totales</p>
+                <h2 class="text-2xl font-bold text-blue-800">125</h2>
+            </div>
+            <div class="p-4 bg-green-100 rounded-lg">
+                <p class="text-sm text-green-700">Mensajes Respondidos</p>
+                <h2 class="text-2xl font-bold text-green-800">85</h2>
+            </div>
+            <div class="p-4 bg-yellow-100 rounded-lg">
+                <p class="text-sm text-yellow-700">Mensajes Pendientes</p>
+                <h2 class="text-2xl font-bold text-yellow-800">40</h2>
+            </div>
+        </section>
+
+        <!-- Tabla de Detalles -->
+        <section class="mb-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Detalles de Mensajes</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full table-auto border-collapse border border-gray-300">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="border border-gray-300 px-4 py-2 text-left">Usuario</th>
+                            <th class="border border-gray-300 px-4 py-2 text-left">Mensaje</th>
+                            <th class="border border-gray-300 px-4 py-2 text-left">Estado</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white hover:bg-gray-100">
+                            <td class="border border-gray-300 px-4 py-2">Juan Pérez</td>
+                            <td class="border border-gray-300 px-4 py-2">¿Cómo puedo rastrear mi pedido?</td>
+                            <td class="border border-gray-300 px-4 py-2 text-green-600">Respondido</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">03/12/2024</td>
+                        </tr>
+                        <tr class="bg-white hover:bg-gray-100">
+                            <td class="border border-gray-300 px-4 py-2">Ana López</td>
+                            <td class="border border-gray-300 px-4 py-2">No recibí el correo de confirmación.</td>
+                            <td class="border border-gray-300 px-4 py-2 text-yellow-600">Pendiente</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">02/12/2024</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script para Fecha Actual -->
+    <script>
+        const fechaActual = new Date();
+        const opciones = { day: '2-digit', month: 'long', year: 'numeric' };
+        document.getElementById('fecha-actual').textContent = fechaActual.toLocaleDateString('es-ES', opciones);
+    </script>
+</body>
+</html>

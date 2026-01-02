@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub-Nuevo Producto</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/resources/css/tailwind.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 60px;
+        }
+    </style>
+
+</head>
+<% if(session) { %>
+<body class="bg-gray-50">
+
+    <%- include ('complementos/navbar') %>
+    <!-- Contenido -->
+    <main class="max-w-5xl mx-auto p-8 bg-white shadow-md rounded-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <% productos.forEach((cosas) => { %> 
+            <% if(usuario === cosas.idusuario ) {%>
+            <!-- Formulario de información del producto -->
+            <form action="/editarproducto" method="POST" class="bg-gray-100 p-6 rounded-lg">
+              <h2 class="text-2xl font-bold text-gray-900 mb-6">Información del Producto</h2>
+              <div class="mb-4 hidden">
+                <label for="id" class="block text-sm font-medium text-gray-700">Id</label>
+                <input type="text" id="id" name="id" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="<%=cosas.idproducto %>" required />
+              </div>
+
+              <div class="mb-4">
+                <label for="nombreProducto" class="block text-sm font-medium text-gray-700">Nombre del Producto</label>
+                <input type="text" id="nombreProducto" name="nombreProducto" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="<%=cosas.titulo %>" required />
+              </div>
+        
+              <div class="mb-4">
+                <label for="descripcionProducto" class="block text-sm font-medium text-gray-700">Descripción</label>
+                <textarea id="descripcionProducto" name="descripcionProducto" rows="4" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required><%= cosas.descripcion %></textarea>
+              </div>
+              
+        
+              <div class="mb-4">
+                <label for="precioProducto" class="block text-sm font-medium text-gray-700">Precio</label>
+                <input type="number" id="precioProducto" name="precioProducto" step="0.01" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="<%=cosas.precioahora %>" required />
+              </div>
+        
+              <div class="mb-4">
+                <label for="cantidadProducto" class="block text-sm font-medium text-gray-700">Cantidad Disponible</label>
+                <input type="number" id="cantidadProducto" name="cantidadProducto" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="<%=cosas.cantidad %>" required />
+              </div>
+        
+              <button type="submit" class="w-full py-2 px-4 bg-green-600 text-white rounded-lg">Guardar Producto</button>
+            </form>
+    
+          <!-- Formulario para subir imágenes -->
+           <div class="bg-gray-100 p-6 rounded-lg shadow-lg">
+          <form action="/uploadArchivo" method="post" enctype="multipart/form-data" class="p-2">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Agregar Fotografías</h2>
+            
+            <div class="mb-4">
+                <label for="file" class="block text-gray-700 font-bold mb-2">Seleccionar Archivo:</label>
+                <div class="relative w-full">
+                    <input type="file" id="file" name="file" accept=".jpg, .jpeg, .png, .gif" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="updateFileName(this)">
+                    <div id="custom-file-button" class="bg-white border border-gray-300 rounded-md py-2 px-4 w-full flex items-center justify-between">
+                        <span id="file-name" class="text-gray-600">Selecciona un archivo</span>
+                        <svg class="h-6 w-6 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                    </div>
+                </div>
+                <small class="text-gray-500 mt-1 block">Solo se permiten archivos con extensiones .jpg, .jpeg, .png, .gif</small>
+            </div>
+            <input type="text" id="idproducto" name="idproducto" value="<%= cosas.idproducto%>" hidden>
+            
+            <button type="submit" class="w-full py-2 px-4 bg-green-600 text-white rounded-lg hover:bg-green-500 transition duration-200">Subir Imagen</button>
+          </form>
+          <div class="h-[460px] rounded-lg bg-gray-300 dark:bg-gray-700 mb-4">
+            <%- include ('carrucel/carrucel') %>
+          </div>
+        </div>
+        <% } %>
+        <% }) %> 
+
+
+
+      
+        </div>
+      </main>
+      
+      
+    
+    
+</body>
+<% } else { %>
+  <%- include ('complementos/redic') %>
+<% } %>
+
+</html>
+    
+<!-- Script para las alertas SweetAlert -->
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <%if (typeof alert != "undefined") { %>
+        <script>
+            Swal.fire({
+                title: '<%= alertTitle %>',
+                text: '<%= alertMessage %>',
+                icon: '<%= alertIcon %>',
+                showConfirmButton: '<% showConfirmButton %>', 
+                timer: '<%= timer %>' 
+            }).then(() => {
+                window.location = '/<%= ruta %>';
+            });
+        </script>
+    <% } %>
+
+
+    <script>
+      function updateFileName(input) {
+          const fileName = input.files[0].name;
+          const fileExtension = fileName.split('.').pop().toLowerCase();
+          const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+    
+          if (!allowedExtensions.includes(fileExtension)) {
+              alert('Solo se permiten archivos con extensiones .jpg, .jpeg, .png, .gif');
+              input.value = ''; // Resetea el input si la extensión es inválida
+              document.getElementById('file-name').innerText = 'Selecciona un archivo';
+          } else {
+              document.getElementById('file-name').innerText = fileName;
+          }
+      }
+    </script>

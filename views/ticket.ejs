@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 70px; /* Ajusta el valor según la altura real del nav */
+        }
+    </style>
+</head>
+<% if(session) { %>
+<body class="bg-white">
+
+  <%- include ('complementos/navbar') %>
+  
+
+    <!-- contenido -->
+    <main>
+        <div id="ticket" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+        <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+            <!-- Encabezado -->
+            <div class="text-center border-b pb-4 mb-4">
+                <h1 class="text-xl font-bold text-gray-700">MarketHub</h1>
+                <p class="text-sm text-gray-500">Gracias por tu compra</p>
+                <p class="text-sm text-gray-500">Numero de ticket: <%= NumeroTicket %></p>
+                <p class="text-sm text-gray-500">Comprador: <%= nombre %></p>
+
+            </div>
+        
+            <!-- Productos -->
+            <% results.forEach((p) => { %>
+              <div class="flex justify-between items-center mb-4">
+                <!-- Imagen del producto -->
+                <img src="<%= p.urlimagen %>" alt="Producto" class="w-12 h-12 object-cover rounded-md">
+                <div class="flex-1 ml-4">
+                  <!-- Título del producto -->
+                  <h3 class="text-gray-700 font-medium"><%= p.titulo %></h3>
+                  <p class="text-sm text-gray-500">Cantidad: 1</p>
+                </div>
+                <span class="text-gray-700 font-semibold">$<%= p.precioahora %></span>
+              </div>
+              <div class="border-t mb-4"></div>
+            <% }); %>
+        
+            <!-- Resumen -->
+            <% results2.forEach((Resumen) => { %>
+              <div class="space-y-2">
+                <div class="flex justify-between text-gray-600">
+                  <p>Subtotal</p>
+                  <span class="font-semibold">$<%= Resumen.suma %></span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                  <p>Impuestos (2%)</p>
+                  <span class="font-semibold">$<%= (Resumen.suma * 0.02).toFixed(2) %></span>
+                </div>
+                <% if (Resumen.suma < 100) { %>
+                  <div class="flex justify-between text-gray-600">
+                    <p>Comisión</p>
+                    <span class="font-semibold">$<%= (Resumen.suma * 0.20).toFixed(2) %></span>
+                  </div>
+                <% } %>
+                <div class="border-t pt-2 flex justify-between text-lg font-bold text-gray-700">
+                  <p>Total</p>
+                  <% if (Resumen.suma < 100) { %>
+                    <span>$<%= (Number(Resumen.suma) + Number(Resumen.suma * 0.20) + Number(Resumen.suma * 0.02)).toFixed(2) %></span>
+                  <% } else { %>
+                    <span>$<%= (Number(Resumen.suma) + Number(Resumen.suma * 0.02)).toFixed(2) %></span>
+                  <% } %>
+                </div>
+              </div>
+            <% }); %>
+        
+            <!-- Botón -->
+            <div class="text-center mt-6">
+                <button 
+                    onclick="printDiv('ticket')" 
+                    class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition duration-300">
+                    Imprimir Ticket
+                </button>
+            </div>
+            
+          </div>
+        
+        </div>
+        
+    </main> 
+      
+      
+
+
+    
+        <%- include ('complementos/foother') %>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>
+
+<script>
+    function printDiv(divId) {
+        const divContent = document.getElementById(divId).innerHTML; // Obtener el contenido del div
+        const originalContent = document.body.innerHTML; // Guardar el contenido original de la página
+
+        document.body.innerHTML = divContent; // Reemplazar el contenido de la página con el div
+        window.print(); // Activar la impresión
+        document.body.innerHTML = originalContent; // Restaurar el contenido original de la página
+    }
+</script>

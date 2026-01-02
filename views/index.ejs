@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 70px; /* Ajusta el valor según la altura real del nav */
+        }
+    </style>
+</head>
+<% if(session) { %>
+<body class="bg-white">
+
+  <%- include ('complementos/navbar') %>
+  
+
+    <!-- contenido -->
+    <main>
+        
+        <section id="Projects"
+            class="w-fit mx-auto grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 justify-items-center justify-center gap-y-20 gap-x-14 mt-10 mb-5">
+            
+            <!--   ✅ Product card 1 - Starts Here 👇 -->
+            <% results.forEach((cosas, index) => { %>
+            <% if (index < 3) { %>
+            <div class="w-72 bg-white rounded-xl duration-500 hover:scale-105 ">
+                <a href="/producto/<%= cosas.idproducto %>">
+                    <div class="max-w-md w-full">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden hover:shadow-3xl">
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-gradient-to-br from-purple-400 to-indigo-600 opacity-75"></div>
+                                <img src="<%= cosas.urlimagen %>" alt="Product Image" class="w-full h-64 object-cover object-center relative z-10">
+                                <div class="absolute top-4 right-4 bg-gray-100 text-xs font-bold px-3 py-2 rounded-full z-10 transform rotate-12">
+                                    <%if (cosas.tipo === "true") {%>
+                                        Subasta
+                                    <% } else { %>
+                                        Nuevo!
+                                    <% } %>
+                                    
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h2 class="text-lg font-extrabold text-gray-800 mb-2"><%= cosas.titulo.substring(0, 20) %></h2>
+                                <p class="text-gray-600 mb-4"><%= cosas.descripcion.substring(0, 100) %>...</p>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-indigo-600">$<%= cosas.precioahora %></span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <% } %>
+            <% }); %>
+
+        </section>
+        
+        
+        
+        
+        <!-- mas productos  -->
+            <div class="bg-gray-100  justify-center items-center min-h-screen">
+                <% results.forEach((cosas) => { %> 
+                <a href="/producto/<%= cosas.idproducto %>">
+                <div class="w-full p-4 bg-white border border-gray-200 rounded-lg shadow-md flex items-center space-x-4">
+
+                    <!-- Imagen del producto -->
+                    <img src="<%= cosas.urlimagen %>" alt="Producto" class="w-24 h-24 object-cover rounded">
+            
+                    <!-- Detalles del producto -->
+                    <div class="flex-1">
+                        <a href="/producto/<%= cosas.idproducto %>" class="text-blue-600 font-semibold text-lg hover:underline">
+                            <%= cosas.titulo %>
+                        </a>
+                        <%if (cosas.tipo === "true") {%>
+                            <div class="mt-1 flex items-baseline">
+                                <span class="text-gray-500 line-through text-sm mr-2">$<%= cosas.preciopartida %></span>
+                                <span class="text-2xl font-bold text-gray-800">$<%= cosas.precioahora %></span>
+                                <span class="ml-2 text-green-600 text-sm font-semibold">21% OFF</span>
+                            </div>
+                            <p class="text-gray-700 text-sm mt-1">Hasta 
+                                <%= new Date(cosas.finalsubasta).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) %> 
+                                    a las 
+                                <%= new Date(cosas.finalsubasta).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) %>
+                            </p>
+
+                            <div class="mt-2 inline-block bg-violet-600 text-white text-xs font-semibold px-2 py-1 rounded">
+                                Subasta
+                            </div>
+                            
+                        <% } else { %>
+                            <div class="mt-1 flex items-baseline">
+                                <span class="text-gray-500 line-through text-sm mr-2">$<%= Number(cosas.preciopartida) + (Number(cosas.preciopartida) * 0.21) %></span>
+                                <span class="text-2xl font-bold text-gray-800">$<%= cosas.precioahora %></span>
+                                <span class="ml-2 text-green-600 text-sm font-semibold">21% OFF</span>
+                            </div>
+                            <p class="text-gray-700 text-sm mt-1">Disponibilidad:
+                                <%if(cosas.cantidad >= 3){ %>
+                                    <span class="text-gray-600 dark:text-gray-300">En Stock</span>
+                                <% } else { %>
+                                    <span class="text-gray-600 dark:text-gray-300">Quedan Pocos</span>
+                                <% } %>
+                            </p>
+
+                            <div class="mt-2 inline-block bg-green-600 text-white text-xs font-semibold px-2 py-1 rounded">
+                                Venta
+                            </div>
+                        <% } %>
+                        
+                    </div>
+                </div>
+            </a>
+            <% }) %>
+            </div>
+        
+        <!-- Fin de mas productos  -->
+        
+
+        <a href="#" class="fixed bottom-5 right-5 w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition duration-300 hover:bg-green-600">
+            +
+        </a>
+        
+
+        
+    </main> 
+      
+      
+
+
+    
+        <%- include ('complementos/foother') %>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>

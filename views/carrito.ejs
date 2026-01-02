@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub-Carrito</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 70px; /* Ajusta el valor según la altura real del nav */
+        }
+
+    </style>
+</head>
+<% if(session) { %>
+<body class="bg-white">
+
+  <%- include ('complementos/navbar') %>
+  
+
+    <!-- contenido -->
+    <main>
+        <!-- Contenedor principal del carrito -->
+        <div class="flex justify-center space-x-6">
+            <!-- Sección de productos -->
+            <div class="bg-white p-6 rounded-lg shadow-lg w-full">
+                <% if (results.length === 0) { %>
+                    <!-- Mensaje cuando no hay productos -->
+                    <div class="text-center py-6">
+                        <h3 class="text-gray-500 text-lg font-semibold">No hay productos en tu carrito.</h3>
+                        <p class="text-gray-400 mt-2">Explora nuestro catálogo y agrega tus favoritos.</p>
+                        <a href="/" class="mt-4 inline-block bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition duration-300">
+                            Ver productos
+                        </a>
+                    </div>
+                <% } else { %>
+                    <% results.forEach((p) => { %>
+                    <!-- Producto -->
+                    <div class="flex items-center space-x-4">
+                        <img src="<%= p.urlimagen %>" alt="Producto" class="w-16 h-16 rounded-md object-cover">
+                        <div class="flex-1">
+                            <h3 class="text-gray-700 font-medium"><%= p.titulo %></h3>
+                            <% if (p.tipo === 'false') { %>
+                                <p class="text-sm text-gray-500"><%= p.cantidad %> <%= p.cantidad === 1 ? 'disponible' : 'disponibles' %></p>
+                            <% } %>
+                            <div class="flex space-x-4 mt-2 text-blue-500 text-sm">
+                                <button class="hover:underline" onclick="eliminarArticulo(this)" data-idcarrito="<%= p.idcarrito %>">Eliminar</button>
+                                <button class="hover:underline">Comprar ahora</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 text-gray-700 font-semibold">$<%= p.precioahora %></span>
+                        </div>
+                    </div>
+                    <div class="my-4 border-t border-gray-200"></div>
+                    <% }) %>
+                <% } %>
+                <% productos.forEach((Resumen) => { %>
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center">
+                            <p class="text-gray-600">Comisión</p>
+                            <span class="font-semibold text-gray-700">$<%= Resumen.suma %></span>
+                        </div>
+                        <div class="relative mt-2">
+                            <% if( Resumen.suma > 100) { %>
+                                <div class="h-1 w-full bg-gray-200 rounded-full">
+                                    <div class="h-1 bg-blue-500 rounded-full" style="width: 100%;"></div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">Completado <span class="text-blue-500">Full</span>.</p>
+                            <% } else { %>
+                                <div class="h-1 w-full bg-gray-200 rounded-full">
+                                    <!-- Funciona apersar del error -->
+                                    <div class="h-1 bg-blue-500 rounded-full" style="width: <%= Resumen.suma %>%"></div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">Agrega $<%= 100 - Resumen.suma %> evitar la evitar comision <span class="text-blue-500">Full</span>.</p>
+                            <% } %>
+                        </div>
+                    </div>
+                    <% }); %>
+            </div>
+        
+            <!-- Resumen de compra -->
+            <% if (productos.length === 0) { %>
+                <!-- Mensaje cuando no hay un resumen de compra -->
+                <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-sm h-1/2 text-center">
+                    <h2 class="text-lg font-semibold text-gray-500">Tu carrito está vacío</h2>
+                    <p class="text-gray-400 mt-2">Agrega productos para ver el resumen de tu compra.</p>
+                </div>
+            <% } else { %>
+                <% productos.forEach((Resumen) => { %>
+                <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-sm h-1/2">
+                    <h2 class="text-lg font-semibold mb-4">Resumen de compra</h2>
+                    <div class="flex justify-between mb-2">
+                        <% if (Resumen.canproductos === 1) { %>
+                            <p class="text-gray-600">Producto</p>
+                        <% } else { %>
+                            <p class="text-gray-600">Productos (<%= Resumen.canproductos %>)</p>
+                        <% } %>
+                        <span class="font-semibold">$<%= Resumen.suma %></span>
+                    </div>
+                    <div class="flex justify-between mb-4">
+                        <p class="text-gray-600">Impuestos</p>
+                        <span class="font-semibold">$<%= (Resumen.suma * 0.02).toFixed(2) %></span>
+                    </div>
+                    <% if (Resumen.suma < 100) { %>
+                        <div class="flex justify-between mb-4">
+                            <p class="text-gray-600">Comisión</p>
+                            <span class="font-semibold">$<%= (Resumen.suma * 0.20).toFixed(2) %></span>
+                        </div>
+                    <% } %>
+                    <a href="#" class="text-blue-500 text-sm mb-4 inline-block hover:underline">Ingresar código de cupón</a>
+                    <div class="flex justify-between items-center border-t pt-4">
+                        <p class="text-lg font-semibold">Total</p>
+                        <% if (Resumen.suma < 100) { %>
+                            <span class="text-2xl font-bold"><%= (Number(Resumen.suma) + Number(Resumen.suma * 0.20) + Number(Resumen.suma * 0.02)).toFixed(2) %></span>
+                        <% } else { %>
+                            <span class="text-2xl font-bold"><%= (Number(Resumen.suma) + Number(Resumen.suma * 0.02)).toFixed(2) %></span>
+                        <% } %>
+                    </div>
+                    <button 
+                        onclick="window.location.href='/pago'" 
+                        class="w-full bg-blue-500 text-white py-2 rounded-lg mt-4 hover:bg-blue-600 transition-colors duration-300">
+                        Continuar compra
+                    </button>
+                </div>
+                <% }) %>
+            <% } %>
+        </div>
+
+    
+    
+
+        <a href="#" class="fixed bottom-5 right-5 w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition duration-300 hover:bg-green-600">
+            +
+        </a>
+        
+        
+
+        
+    </main> 
+      
+      
+
+
+    
+        <%- include ('complementos/foother') %>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>
+
+
+
+<script>
+    function eliminarArticulo(button) {
+      // Obtiene el ID del artículo desde el atributo data-idcarrito del botón
+      const articuloId = button.getAttribute('data-idcarrito');
+      
+      fetch('/borrararticulo', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ articulo: articuloId })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.alert) {
+          window.location.reload();
+        } else {
+          alert('Error al eliminar el artículo');
+        }
+      })
+      .catch(error => console.error('Error:', error));
+    }
+
+  </script>
+  
+  

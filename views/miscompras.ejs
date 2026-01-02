@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 70px; /* Ajusta el valor según la altura real del nav */
+        }
+    </style>
+</head>
+<% if(session) { %>
+<body class="bg-white">
+
+  <%- include ('complementos/navbar') %>
+  
+
+    <!-- contenido -->
+    <main>
+        
+      <div class="max-w-4xl mx-auto p-6">
+        <!-- Título -->
+        <div class="text-center mb-6">
+          <h1 class="text-2xl font-bold text-gray-800">Mis Compras</h1>
+          <p class="text-sm text-gray-500">Consulta el historial de tus compras realizadas en MarketHub</p>
+
+          <div class="mb-4 text-right no-print">
+            <a href="/reportes-compras" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:from-blue-600 hover:to-blue-800 transition-all duration-300">
+                📊 Ver Reportes
+            </a>
+        </div>
+        
+        </div>
+      
+        <!-- Contenido -->
+        <% if (results.length > 0) { %>
+          <!-- Lista de pedidos -->
+          <% results.forEach((r) => { %>
+          <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
+            <div class="flex items-start justify-between">
+              <!-- Imagen del producto -->
+              <img class="w-16 h-16 object-cover rounded-md" src="<%= r.urlimagen %>" alt="Producto <%= r.titulo %>">
+      
+              <!-- Detalles del pedido -->
+              <div class="flex-1 ml-4">
+                <h2 class="text-gray-800 font-medium"><%= r.titulo %></h2>
+                <p class="text-sm text-gray-600">Precio: $<%= r.preciounitario %></p>
+              </div>
+      
+              <!-- Fecha, hora y opciones -->
+              <div class="text-right">
+                <p class="text-sm text-blue-500">
+                  <span><%= new Date(r.horas).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></span> 
+                  <br> 
+                  <span><%= new Date(r.horas).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: true }) %></span>
+                </p>
+                <button onclick="window.location.href='/ticket/<%= r.idtransaccion %>'" class="mt-3 bg-gray-400 text-white text-sm px-3 py-1 rounded-lg hover:bg-gray-400 transition duration-300">Ticket</button>
+                <button onclick="window.location.href='/producto/<%= r.idproducto %>'" class="mt-3 bg-blue-500 text-white text-sm px-3 py-1 rounded-lg hover:bg-blue-600 transition duration-300">Volver a comprar</button>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+        <% } else { %>
+          <!-- Mensaje cuando no hay compras -->
+          <div class="bg-white p-6 rounded-lg shadow-md text-center">
+            <h2 class="text-xl font-bold text-gray-700">¡Aún no has realizado compras!</h2>
+            <p class="text-sm text-gray-500 mt-2">Explora nuestra tienda y encuentra productos que te encantarán.</p>
+            <button onclick="window.location.href='/'" class="mt-4 bg-blue-500 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300">Ir a la tienda</button>
+          </div>
+        <% } %>
+      </div>
+      
+        
+
+        
+    </main> 
+      
+      
+
+
+    
+        <%- include ('complementos/foother') %>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>

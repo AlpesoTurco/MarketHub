@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-gray-50">
+    <!-- Contenido -->
+    <main class="max-w-2xl mx-auto p-8 bg-white shadow-md rounded-lg">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Registrate!</h2>
+        <form action="/register" method="post">
+            <div class="grid gap-6 mb-6 md:grid-cols-2">
+                <div>
+                    <label for="first_name" class="block mb-2 text-sm font-semibold text-gray-700">Nombre</label>
+                    <input type="text" id="first_name" name="first_name" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Nombre..." required />
+                </div>
+                <div>
+                    <label for="last_name" class="block mb-2 text-sm font-semibold text-gray-700">Apellidos</label>
+                    <input type="text" id="last_name" name="last_name" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Apellidos..." required />
+                </div>
+                <div>
+                    <label for="lugar" class="block mb-2 text-sm font-semibold text-gray-700">Ciudad</label>
+                    <input type="text" id="lugar" name="lugar" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Ciudad..." required />
+                </div> 
+                <div>
+                    <label for="visitors" class="block mb-2 text-sm font-semibold text-gray-700">Estado</label>
+                    <input type="text" id="visitors" name="visitors" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Estado..." required />
+                </div>
+                <div>
+                    <label for="phone" class="block mb-2 text-sm font-semibold text-gray-700">Número Telefónico</label>
+                    <input type="tel" id="phone" name="phone" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Teléfono..." required />
+                </div>
+                <div>
+                    <label for="usu" class="block mb-2 text-sm font-semibold text-gray-700">Nombre de Usuario</label>
+                    <input type="text" id="usu" name="usu" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Nombre de usuario..." required />
+                </div>
+            </div>
+            <div class="mb-6">
+                <label for="email" class="block mb-2 text-sm font-semibold text-gray-700">Correo Electrónico</label>
+                <input type="email" id="email" name="email" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Correo..." required />
+            </div> 
+            <div class="mb-6">
+                <label for="password" class="block mb-2 text-sm font-semibold text-gray-700">Contraseña</label>
+                <input type="password" id="password" name="password" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Contraseña..." required />
+            </div> 
+            <div class="mb-6">
+                <label for="confirm_password" class="block mb-2 text-sm font-semibold text-gray-700">Confirma Contraseña</label>
+                <input type="password" id="confirm_password" name="confirm_password" class="bg-gray-100 border border-gray-300 text-gray-800 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-3" placeholder="Confirmar contraseña..." required />
+            </div> 
+            <div class="flex items-center mb-6">
+                <input id="remember" type="checkbox" value="" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-2 focus:ring-indigo-500" required />
+                <label for="remember" class="ml-2 text-sm text-gray-700">Acepto los <a href="#" class="text-indigo-600 hover:underline">términos y condiciones</a>.</label>
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-300 focus:outline-none">Guardar</button>
+        </form>
+    </main>
+</body>
+
+</html>
+    
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <%if (typeof alert != "undefined") { %>
+        <script>
+            Swal.fire({
+                title: '<%= alertTitle %>',
+                text: '<%= alertMessage %>',
+                icon: '<%= alertIcon %>',
+                showConfirmButton: '<% showConfirmButton %>', 
+                timer: '<%= timer %>' 
+            }).then(() => {
+                window.location = '/<%= ruta %>';
+            });
+        </script>
+    <% } %>

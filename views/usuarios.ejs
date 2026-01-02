@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 60px; /* Ajusta el valor según la altura real del nav */
+        }
+    </style>
+</head>
+<% if(inicio) { %>
+<body class="bg-white">
+
+  <%- include ('complementos/navbar') %>
+
+    <!-- contenido -->
+    <main>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h2 class="text-2xl font-bold mb-4">Usuarios</h2>
+        <table id="example" class="table-auto w-full">
+            <thead>
+                <tr>
+                    <th class="px-4 py-2 hidden">Id</th>
+                    <th class="px-4 py-2">Nombre</th>
+                    <th class="px-4 py-2">Correo</th>
+                    <th class="px-4 py-2">Usuario</th>
+                    <th class="px-4 py-2">Estado/Cuidad</th>
+                    <th class="px-4 py-2">Contacto</th>
+                    <th class="px-4 py-2">Movimientos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (results.length === 0) { %>
+                    <tr>
+                        <td colspan="4" class="text-center px-4 py-2">No hay mensajes disponibles.</td>
+                    </tr>
+                <% } else { %>
+                    <% results.forEach((cosas) => { %> 
+                        <tr>
+                            <td class="border px-4 py-2 hidden"><%= cosas.idusuario %></td>
+                            <td class="border px-4 py-2"><%= cosas.nombre + ' ' + cosas.apellido %></td>
+                            <td class="border px-4 py-2 text-xs"><%= cosas.correo %></td>
+                            <td class="border px-4 py-2 text-xs"><%= cosas.nomusuario %></td>
+                            <td class="border px-4 py-2 text-xs"><%= cosas.estado + ',' + cosas.ciudad %></td>
+                            <td class="border px-4 py-2 text-xs"><%= cosas.tel %></td>
+                            <td class="p-3 border px-4 py-2 text-xs flex justify-end items-center">
+                                <div class="space-x-2">
+                                    <a href="/perfil/<%= cosas.idusuario %>" class="text-sm bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded focus:outline-none focus:shadow-outline">
+                                        <i class='bx bx-edit-alt'></i>
+                                    </a>
+                                    <a href="/eliminar/<%= cosas.idusuario %>" class="text-sm bg-red-500 hover:bg-red-700 text-white py-1 px-3 rounded focus:outline-none focus:shadow-outline">
+                                        <i class='bx bx-trash' style='color:#ffffff' ></i>
+                                    </a>
+                                </div>
+                            </td>                            
+                        </tr>
+                    <% }) %>
+                <% }%>
+                <!-- Add more rows as needed -->
+            </tbody>
+        </table>
+        
+        <a href="/registro" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center me-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+            <i class='bx bx-user-plus text-2xl' style='color:#ffffff' ></i>
+        </a>
+    </div>
+</main>
+      
+      
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+        
+        <script>
+            //https://tailwindflex.com/@rp-ketan/datatable
+            $(document).ready(function() {
+            $('#example').DataTable({
+                paging: true,
+                searching: true,
+                ordering: false,
+                pageLength: 10, 
+                language: {
+                    lengthMenu: "Mostrar _MENU_ mensajes por página",
+                    zeroRecords: "No se encontraron mensajes",
+                    info: "Mostrando página _PAGE_ de _PAGES_",
+                    infoEmpty: "No hay mensajes disponibles",
+                    infoFiltered: "(filtrado de _MAX_ mensajes totales)",
+                    search: "Buscar:",
+                    paginate: {
+                        first: "Primero",
+                        last: "Último",
+                        next: "Siguiente",
+                        previous: "Anterior"
+                    }
+                }
+            });
+        });
+        </script>
+
+</body>
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketHub</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/tailwind.css">
+    <link rel="icon" href="/resources/icon/Logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Añadir estilos para la animación (opcional) */
+        .hidden {
+            display: none;
+        }
+        main {
+            margin-top: 70px; /* Ajusta el valor según la altura real del nav */
+        }
+    </style>
+</head>
+<% if(session) { %>
+<body class="bg-white">
+
+    <%- include ('complementos/navbar') %>
+    <!-- contenido -->
+    <main>
+    <!-- Contenedor Principal -->
+    <div class="max-w-7xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-8">
+        <!-- Encabezado del Reporte -->
+                <header class="border-b pb-4 mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Reporte de mis Compras</h1>
+                    <p class="text-gray-600">Generado el: <span id="fecha-actual" class="font-medium"></span></p>
+                </header>
+                
+                <!-- Filtro -->
+                <section class="mb-6">
+                    <label for="filtro-tipo" class="block text-sm font-medium text-gray-700 mb-2">Filtrar por tipo:</label>
+                    <select id="filtro-tipo" class="block w-full max-w-xs p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <option value="all">Todos</option>
+                        <option value="subasta">Subasta</option>
+                        <option value="noSubasta">No Subasta</option>
+                    </select>
+                </section>
+
+        <!-- Sección Resumen -->
+                    <% total.forEach((total) => { %> 
+                    <section class="grid grid-cols-3 gap-6 mb-6">
+                        <div class="p-4 bg-blue-100 rounded-lg">
+                        <p class="text-sm text-blue-700">Total de Ventas</p>
+                        <h2 class="text-2xl font-bold text-blue-800">$<%= total.total %></h2>
+                        </div>
+                        <div class="p-4 bg-green-100 rounded-lg">
+                        <p class="text-sm text-green-700">Productos Vendidos</p>
+                        <h2 class="text-2xl font-bold text-green-800"><%= total.productos %></h2>
+                        </div>
+                        <div class="p-4 bg-yellow-100 rounded-lg">
+                        <p class="text-sm text-yellow-700">Usuarios Compradores</p>
+                        <h2 class="text-2xl font-bold text-yellow-800"><%= total.usuarios %></h2>
+                        </div>
+                    </section>
+                    <% }); %> 
+    
+                    <!-- Tabla de Datos -->
+                    <section class="mb-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">Detalles de Ventas</h2>
+                        <div class="overflow-x-auto">
+                        <table class="w-full table-auto border-collapse border border-gray-300">
+                            <thead>
+                            <tr class="bg-gray-200">
+                                <th class="border border-gray-300 px-4 py-2 text-left">Producto</th>
+                                <th class="border border-gray-300 px-4 py-2 text-right">Tipo</th>
+                                <th class="border border-gray-300 px-4 py-2 text-right">Ingresos</th>
+                            </tr>
+                            </thead>
+                            <tbody id="tabla-datos">
+                                <% productos.forEach((p) => { %> 
+                                    <tr class="bg-white hover:bg-gray-100" data-tipo="<%= p.tipo ? 'noSubasta' : 'subasta' %>">
+                                        <td class="border border-gray-300 px-4 py-2"><%= p.titulo %></td>
+                                        <td class="border border-gray-300 px-4 py-2 text-right"><%= p.tipo ? 'No Subasta' : 'Subasta' %></td>
+                                        <td class="border border-gray-300 px-4 py-2 text-right">$<%= p.precioahora %></td>
+                                    </tr>
+                                <% }); %> 
+                            </tbody>                            
+                        </table>
+                        </div>
+                    </section>
+    
+                    <!-- Área de Gráficos o Notas -->
+                    <!-- <section>
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">Observaciones</h2>
+                        <div class="p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                        <p class="text-gray-600">La venta de productos incrementó un 15% en comparación con el mes anterior. Se recomienda optimizar el inventario de productos con alta demanda.</p>
+                        </div>
+                    </section> -->
+                    
+            </div>
+    
+            <script>
+                // Obtenemos la fecha actual
+                const fechaActual = new Date();
+            
+                // Creamos un arreglo con los nombres de los meses
+                const meses = [
+                'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+                ];
+            
+                // Formateamos la fecha: Día, Mes y Año
+                const dia = fechaActual.getDate();
+                const mes = meses[fechaActual.getMonth()];
+                const anio = fechaActual.getFullYear();
+            
+                // Mostramos la fecha en el elemento HTML con el ID "fecha-actual"
+                document.getElementById('fecha-actual').textContent = `${dia} de ${mes} de ${anio}`;
+            </script>
+
+    </main> 
+    <%- include ('complementos/foother') %>
+</body>
+
+
+<% } else { %>
+    <%- include ('complementos/redic') %>
+<% } %>
+</html> 
+
+<script>
+    // Filtro dinámico para la tabla
+    const filtro = document.getElementById('filtro-tipo');
+    const filas = document.querySelectorAll('#tabla-datos tr');
+
+    filtro.addEventListener('change', () => {
+        const tipoSeleccionado = filtro.value;
+        filas.forEach(fila => {
+            const tipo = fila.getAttribute('data-tipo');
+            if (tipoSeleccionado === 'all' || tipo === tipoSeleccionado) {
+                fila.style.display = '';
+            } else {
+                fila.style.display = 'none';
+            }
+        });
+    });
+</script>
